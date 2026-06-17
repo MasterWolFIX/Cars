@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+out/
+dist/
+
+# Environment files (NEVER commit these - zawierają klucze API)
+.env
+.env.local
+.env.production
+.env.*.local
+studio/.env
+web/.env.local
+
+# Sanity
+studio/.sanity/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

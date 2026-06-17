@@ -1,0 +1,261 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Hero from "@/components/Hero";
+import AnimatedSection from "@/components/AnimatedSection";
+import HomeGalleryClient from "@/components/HomeGalleryClient";
+import { sanityFetch } from "@/lib/sanity";
+import { galeriaPreviewQuery } from "@/lib/queries";
+import type { ZdjecieGalerii } from "@/lib/types";
+
+export const metadata: Metadata = {
+  title: "AutoŚlub — Wynajem aut na śluby | Bielsko-Biała",
+  description:
+    "Elegancki wynajem samochodów na śluby i uroczystości w Bielsko-Białej i okolicach. Luksusowe auta z kierowcą, profesjonalna obsługa, niezapomniane wspomnienia.",
+  openGraph: {
+    title: "AutoŚlub — Wynajem aut na śluby | Bielsko-Biała",
+    description:
+      "Elegancki wynajem samochodów na śluby i uroczystości w Bielsko-Białej i okolicach.",
+  },
+};
+
+const atuty = [
+  {
+    num: "01",
+    title: "Doświadczenie",
+    desc: "Ponad 10 lat obsługi uroczystości ślubnych. Wiemy, jak ważny jest każdy szczegół.",
+  },
+  {
+    num: "02",
+    title: "Flota aut premium",
+    desc: "Starannie dobrana kolekcja luksusowych samochodów — klasyki i nowoczesne limuzyny.",
+  },
+  {
+    num: "03",
+    title: "Bielsko-Biała i okolice",
+    desc: "Obsługujemy region Podbeskidzia w promieniu 80 km od Bielsko-Białej.",
+  },
+];
+
+const stats = [
+  { num: "100+", label: "obsłużonych ślubów" },
+  { num: "10", label: "lat doświadczenia" },
+  { num: "5★", label: "ocena klientów" },
+];
+
+export default async function HomePage() {
+  let initialPhotos: ZdjecieGalerii[] = [];
+  try {
+    initialPhotos = await sanityFetch<ZdjecieGalerii[]>(galeriaPreviewQuery);
+  } catch {
+    // Continue with empty array — client will fetch
+  }
+
+  return (
+    <>
+      {/* ── HERO ── */}
+      <Hero />
+
+      {/* ── OPIS FIRMY ── */}
+      <section className="section-padding" aria-labelledby="about-heading">
+        <div className="container-wedding">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-12 lg:gap-24 items-start">
+            {/* Left: Text */}
+            <AnimatedSection>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="block w-8 h-px bg-wedding-black" aria-hidden="true" />
+                <p className="text-label text-wedding-dark">O nas</p>
+              </div>
+              <h2
+                id="about-heading"
+                className="text-display-lg text-wedding-black mb-6"
+              >
+                Wyjątkowe samochody
+                <br />
+                <em>na wyjątkowy dzień</em>
+              </h2>
+              <span className="divider" />
+              <p className="text-body-lg text-wedding-dark mt-6 leading-relaxed max-w-lg">
+                AutoŚlub to firma z pasji do motoryzacji i pięknych ceremonii.
+                Oferujemy wynajem eleganckich samochodów z doświadczonym kierowcą,
+                profesjonalną dekoracją i pełnym wsparciem logistycznym
+                w najważniejszym dniu Waszego życia.
+              </p>
+              <Link href="/galeria" className="btn-outline-dark mt-10 inline-flex">
+                Galeria naszych aut →
+              </Link>
+            </AnimatedSection>
+
+            {/* Right: Stats */}
+            <AnimatedSection delay={150}>
+              <div className="flex flex-row lg:flex-col gap-6 sm:gap-10 lg:gap-8 mt-2">
+                {stats.map((stat) => (
+                  <div key={stat.num} className="border-l-2 border-wedding-black pl-5 py-1">
+                    <p
+                      className="text-wedding-black"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontWeight: 300,
+                        fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
+                        lineHeight: 1,
+                      }}
+                    >
+                      {stat.num}
+                    </p>
+                    <p className="text-body-sm text-wedding-dark mt-1">{stat.label}</p>
+                  </div>
+                ))}
+              </div>
+            </AnimatedSection>
+          </div>
+        </div>
+      </section>
+
+      {/* ── ATUTY ── */}
+      <section
+        className="section-padding bg-wedding-off-white"
+        aria-labelledby="advantages-heading"
+      >
+        <div className="container-wedding">
+          <AnimatedSection>
+            <div className="flex items-center gap-3 mb-4">
+              <span className="block w-8 h-px bg-wedding-dark" aria-hidden="true" />
+              <p id="advantages-heading" className="text-label text-wedding-dark">
+                Dlaczego my
+              </p>
+            </div>
+            <h2 className="text-display-lg text-wedding-black mb-12">
+              Nasza przewaga
+            </h2>
+          </AnimatedSection>
+
+          <div className="divide-y divide-wedding-light border-t border-wedding-light">
+            {atuty.map((atut, i) => (
+              <AnimatedSection key={atut.num} delay={i * 80}>
+                <div className="grid grid-cols-[80px_1fr] md:grid-cols-[130px_1fr] gap-6 md:gap-12 py-10 md:py-12 items-start">
+                  {/* Large decorative number */}
+                  <div className="flex justify-end pt-1">
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontWeight: 300,
+                        fontSize: "clamp(3.5rem, 8vw, 6rem)",
+                        lineHeight: 0.9,
+                        color: "rgba(10, 10, 8, 0.1)",
+                        display: "block",
+                        userSelect: "none",
+                      }}
+                    >
+                      {atut.num}
+                    </span>
+                  </div>
+                  {/* Content */}
+                  <div className="pt-2 md:pt-3">
+                    <h3
+                      className="text-display-sm text-wedding-black mb-3"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {atut.title}
+                    </h3>
+                    <p className="text-body-lg text-wedding-dark leading-relaxed">
+                      {atut.desc}
+                    </p>
+                  </div>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── GALERIA PREVIEW ── */}
+      <section
+        className="section-padding"
+        aria-labelledby="gallery-preview-heading"
+      >
+        <div className="container-wedding">
+          <AnimatedSection>
+            <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-10">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="block w-8 h-px bg-wedding-black" aria-hidden="true" />
+                  <p className="text-label text-wedding-dark">Nasze auta</p>
+                </div>
+                <h2
+                  id="gallery-preview-heading"
+                  className="text-display-lg text-wedding-black"
+                >
+                  Galeria
+                </h2>
+              </div>
+              <Link href="/galeria" className="btn-outline-dark flex-shrink-0">
+                Zobacz wszystkie
+              </Link>
+            </div>
+          </AnimatedSection>
+
+          <AnimatedSection delay={100}>
+            <HomeGalleryClient initialPhotos={initialPhotos} />
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* ── CTA KONTAKT ── */}
+      <section
+        className="section-padding bg-wedding-near-black text-center relative overflow-hidden"
+        aria-labelledby="cta-heading"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E\")",
+          backgroundRepeat: "repeat",
+          backgroundSize: "400px 400px",
+        }}
+      >
+        <div className="container-wedding max-w-3xl mx-auto relative z-10">
+          <AnimatedSection>
+            {/* Eyebrow with flanking lines */}
+            <div className="flex items-center justify-center gap-4 mb-10">
+              <span className="block w-10 h-px bg-white opacity-20" aria-hidden="true" />
+              <p className="text-label text-wedding-mid">Zarezerwuj termin</p>
+              <span className="block w-10 h-px bg-white opacity-20" aria-hidden="true" />
+            </div>
+
+            <h2 id="cta-heading" className="text-display-xl text-white mb-6">
+              Gotowi na<br />
+              <em>wielki dzień?</em>
+            </h2>
+
+            <p className="text-body-lg text-wedding-mid mb-12 max-w-lg mx-auto">
+              Skontaktuj się z nami, aby sprawdzić dostępność i omówić szczegóły.
+              Odpowiadamy na każde zapytanie.
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+              <Link href="/kontakt" className="btn-primary">
+                Skontaktuj się
+              </Link>
+              <Link href="/cennik" className="btn-secondary">
+                Zobacz cennik
+              </Link>
+            </div>
+
+            {/* Phone number as extra CTA */}
+            <a
+              href="tel:+48600000000"
+              className="inline-block text-white hover:text-wedding-light transition-colors duration-200"
+              style={{
+                fontFamily: "var(--font-display)",
+                fontWeight: 300,
+                fontSize: "clamp(1.375rem, 3vw, 1.875rem)",
+                opacity: 0.5,
+              }}
+              aria-label="Zadzwoń: +48 600 000 000"
+            >
+              +48 600 000 000
+            </a>
+          </AnimatedSection>
+        </div>
+      </section>
+    </>
+  );
+}

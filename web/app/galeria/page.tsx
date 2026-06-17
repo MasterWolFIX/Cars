@@ -1,0 +1,98 @@
+import type { Metadata } from "next";
+import AnimatedSection from "@/components/AnimatedSection";
+import GaleriaClient from "@/components/GaleriaClient";
+import { sanityFetch } from "@/lib/sanity";
+import { galeriaQuery } from "@/lib/queries";
+import type { ZdjecieGalerii } from "@/lib/types";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Galeria samochodów ślubnych — Bielsko-Biała",
+  description:
+    "Zobacz naszą flotę eleganckich samochodów do wyjęcia na ślub. Klasyki, limuzyny i auta premium dostępne w Bielsko-Białej i okolicach.",
+  openGraph: {
+    title: "Galeria samochodów ślubnych — AutoŚlub Bielsko-Biała",
+    description:
+      "Zobacz naszą flotę eleganckich samochodów do wyjęcia na ślub.",
+  },
+};
+
+export default async function GaleriaPage() {
+  let initialPhotos: ZdjecieGalerii[] = [];
+  try {
+    initialPhotos = await sanityFetch<ZdjecieGalerii[]>(galeriaQuery);
+  } catch {
+    // Client will fetch on mount
+  }
+
+  return (
+    <>
+      {/* PAGE HEADER */}
+      <div
+        className="bg-wedding-near-black pt-32 pb-20 md:pt-40 md:pb-24 relative overflow-hidden"
+        style={{
+          backgroundImage:
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E\")",
+          backgroundRepeat: "repeat",
+          backgroundSize: "400px 400px",
+        }}
+      >
+        <div className="container-wedding">
+          <AnimatedSection>
+            <div className="flex items-center gap-3 mb-6">
+              <span className="block w-8 h-px bg-white opacity-30" aria-hidden="true" />
+              <p className="text-label text-wedding-mid">Nasza flota</p>
+            </div>
+            <h1
+              className="text-display-xl text-white mb-6"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Galeria
+            </h1>
+            <p className="text-body-lg text-wedding-mid max-w-xl">
+              Kliknij zdjęcie, aby zobaczyć szczegóły i przejść do odpowiadającego pakietu cenowego.
+            </p>
+          </AnimatedSection>
+        </div>
+      </div>
+
+      {/* GALLERY */}
+      <section className="section-padding" aria-labelledby="gallery-heading">
+        <div className="container-wedding">
+          <h2 id="gallery-heading" className="sr-only">Galeria samochodów</h2>
+          <AnimatedSection>
+            <GaleriaClient initialPhotos={initialPhotos} />
+          </AnimatedSection>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section-padding bg-wedding-off-white" aria-labelledby="gallery-cta-heading">
+        <div className="container-wedding">
+          <AnimatedSection>
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+              <div>
+                <div className="flex items-center gap-3 mb-4">
+                  <span className="block w-6 h-px bg-wedding-black" aria-hidden="true" />
+                  <p id="gallery-cta-heading" className="text-label text-wedding-dark">
+                    Zainteresowany?
+                  </p>
+                </div>
+                <h2
+                  className="text-display-md text-wedding-black"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  Sprawdź nasz cennik
+                </h2>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link href="/cennik" className="btn-primary">Zobacz pakiety</Link>
+                <Link href="/kontakt" className="btn-outline-dark">Skontaktuj się</Link>
+              </div>
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+    </>
+  );
+}

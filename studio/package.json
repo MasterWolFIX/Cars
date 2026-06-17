@@ -1,0 +1,22 @@
+{
+  "name": "autoslub-studio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "start": "sanity start"
+  },
+  "dependencies": {
+    "@sanity/vision": "^6",
+    "react": "^19",
+    "react-dom": "^19",
+    "sanity": "^6",
+    "styled-components": "^6.4.2"
+  },
+  "devDependencies": {
+    "@sanity/eslint-config-studio": "^4",
+    "typescript": "^5"
+  }
+}
