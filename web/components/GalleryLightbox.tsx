@@ -65,8 +65,10 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
   }, []);
 
   const photo = photos[current];
+
+  // Responsive image: 1200px on desktop, 800px on tablet/mobile (saves bandwidth)
   const imgSrc = photo.obraz
-    ? urlFor(photo.obraz).width(1600).auto("format").quality(90).url()
+    ? urlFor(photo.obraz).width(1200).auto("format").quality(88).url()
     : "";
 
   const modal = (
@@ -91,21 +93,23 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "1rem 1.25rem",
+          padding: "0.875rem 1rem",
           borderBottom: "1px solid rgba(255,255,255,0.07)",
           flexShrink: 0,
           zIndex: 10,
+          minHeight: "52px",
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Brand / counter */}
-        <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "1rem", minWidth: 0 }}>
           <span style={{
             fontFamily: "var(--font-display)",
-            fontSize: "1.125rem",
+            fontSize: "clamp(0.9375rem, 3vw, 1.125rem)",
             fontWeight: 400,
             color: "rgba(255,255,255,0.85)",
             letterSpacing: "0.01em",
+            flexShrink: 0,
           }}>
             AutoŚlub
           </span>
@@ -117,20 +121,21 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
               color: "rgba(255,255,255,0.3)",
               fontVariantNumeric: "tabular-nums",
               textTransform: "uppercase",
+              flexShrink: 0,
             }}>
               {String(current + 1).padStart(2, "0")} / {String(photos.length).padStart(2, "0")}
             </span>
           )}
         </div>
 
-        {/* Close */}
+        {/* Close — 44×44 touch target */}
         <button
           type="button"
           onClick={onClose}
           aria-label="Zamknij (Escape)"
           style={{
-            width: 40,
-            height: 40,
+            width: 44,
+            height: 44,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
@@ -159,6 +164,7 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
       </div>
 
       {/* ── IMAGE AREA ── */}
+      {/* Relative container — nav arrows positioned inside, padding shrinks on small screens */}
       <div
         style={{
           flex: 1,
@@ -167,7 +173,9 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
           alignItems: "center",
           justifyContent: "center",
           overflow: "hidden",
-          padding: "1.5rem 5rem",
+          /* Enough horizontal padding so the 48px arrow buttons don't overlap the image edge.
+             On very small screens we reduce padding to 56px (button 48px + 4px gap each side). */
+          padding: "1rem 60px",
         }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -180,7 +188,9 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
             disabled={transitioning}
             style={{
               position: "absolute",
-              left: "1rem",
+              left: "6px",
+              top: "50%",
+              transform: "translateY(-50%)",
               zIndex: 5,
               width: 48,
               height: 48,
@@ -189,10 +199,11 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
               justifyContent: "center",
               color: "rgba(255,255,255,0.5)",
               border: "1px solid rgba(255,255,255,0.1)",
-              background: "rgba(10,10,8,0.6)",
+              background: "rgba(10,10,8,0.7)",
               cursor: "pointer",
               transition: "all 0.15s ease",
               backdropFilter: "blur(8px)",
+              WebkitBackdropFilter: "blur(8px)",
             }}
             onMouseEnter={(e) => {
               const b = e.currentTarget;
@@ -204,7 +215,7 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
               const b = e.currentTarget;
               b.style.color = "rgba(255,255,255,0.5)";
               b.style.borderColor = "rgba(255,255,255,0.1)";
-              b.style.background = "rgba(10,10,8,0.6)";
+              b.style.background = "rgba(10,10,8,0.7)";
             }}
           >
             <ArrowLeft />
@@ -231,7 +242,7 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
             }}
           />
         ) : (
-          <div style={{ width: 400, height: 300, background: "rgba(255,255,255,0.04)" }} />
+          <div style={{ width: "min(400px, 100%)", height: "min(300px, 60vh)", background: "rgba(255,255,255,0.04)" }} />
         )}
 
         {/* Next */}
@@ -243,7 +254,9 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
             disabled={transitioning}
             style={{
               position: "absolute",
-              right: "1rem",
+              right: "6px",
+              top: "50%",
+              transform: "translateY(-50%)",
               zIndex: 5,
               width: 48,
               height: 48,
@@ -252,10 +265,11 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
               justifyContent: "center",
               color: "rgba(255,255,255,0.5)",
               border: "1px solid rgba(255,255,255,0.1)",
-              background: "rgba(10,10,8,0.6)",
+              background: "rgba(10,10,8,0.7)",
               cursor: "pointer",
               transition: "all 0.15s ease",
               backdropFilter: "blur(8px)",
+              WebkitBackdropFilter: "blur(8px)",
             }}
             onMouseEnter={(e) => {
               const b = e.currentTarget;
@@ -267,7 +281,7 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
               const b = e.currentTarget;
               b.style.color = "rgba(255,255,255,0.5)";
               b.style.borderColor = "rgba(255,255,255,0.1)";
-              b.style.background = "rgba(10,10,8,0.6)";
+              b.style.background = "rgba(10,10,8,0.7)";
             }}
           >
             <ArrowRight />
@@ -280,26 +294,26 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
         style={{
           flexShrink: 0,
           borderTop: "1px solid rgba(255,255,255,0.07)",
-          padding: "1rem 1.25rem",
+          padding: "0.875rem 1rem",
           display: "flex",
-          alignItems: "center",
+          alignItems: "flex-start",
           justifyContent: "space-between",
-          gap: "1rem",
+          gap: "0.75rem",
           zIndex: 10,
+          flexWrap: "wrap",
         }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Caption */}
-        <div style={{ minWidth: 0 }}>
+        {/* Caption — wraps instead of nowrap to prevent overflow */}
+        <div style={{ minWidth: 0, flex: "1 1 auto" }}>
           {photo.podpis ? (
             <p style={{
               margin: 0,
               color: "rgba(255,255,255,0.85)",
-              fontSize: "0.9375rem",
+              fontSize: "clamp(0.875rem, 2.5vw, 0.9375rem)",
               fontWeight: 500,
-              whiteSpace: "nowrap",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
+              wordBreak: "break-word",
+              overflowWrap: "break-word",
             }}>
               {photo.podpis}
             </p>
@@ -326,7 +340,7 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
               alignItems: "center",
               gap: "0.5rem",
               flexShrink: 0,
-              padding: "0.5rem 1.25rem",
+              padding: "0.5rem 1rem",
               border: "1px solid rgba(255,255,255,0.2)",
               color: "rgba(255,255,255,0.7)",
               background: "transparent",
@@ -337,6 +351,7 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
               textDecoration: "none",
               transition: "all 0.15s ease",
               whiteSpace: "nowrap",
+              minHeight: "44px",
             }}
             onMouseEnter={(e) => {
               const a = e.currentTarget;

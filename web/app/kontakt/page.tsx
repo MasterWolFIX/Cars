@@ -28,8 +28,10 @@ export default async function KontaktPage() {
     <>
       {/* ── PAGE HEADER ── */}
       <div
-        className="bg-wedding-near-black pt-32 pb-20 md:pt-40 md:pb-24 relative overflow-hidden"
+        className="bg-wedding-near-black relative overflow-hidden"
         style={{
+          paddingTop: "clamp(5rem, 12vw, 10rem)",
+          paddingBottom: "clamp(3rem, 6vw, 6rem)",
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E\")",
           backgroundRepeat: "repeat",

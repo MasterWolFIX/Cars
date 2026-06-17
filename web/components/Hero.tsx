@@ -49,32 +49,33 @@ export default function Hero({ imageSrc, imageAlt = "Elegancki samochód ślubny
       {/* Content */}
       <div className="hero-content animate-fade-in">
         {/* Eyebrow label */}
-        <div className="flex items-center justify-center gap-3 mb-8">
-          <span className="block w-10 h-px bg-white opacity-40" />
-          <p className="text-label text-white opacity-60">
-            Wynajem aut na śluby · Bielsko-Biała i okolice
+        <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6">
+          {/* Hide decorative lines on very small screens to prevent overflow */}
+          <span className="hidden sm:block w-10 h-px bg-white opacity-40" />
+          <p className="text-label text-white opacity-60 text-center">
+            Wynajem aut na śluby &middot; Bielsko-Biała i okolice
           </p>
-          <span className="block w-10 h-px bg-white opacity-40" />
+          <span className="hidden sm:block w-10 h-px bg-white opacity-40" />
         </div>
 
-        <h1 className="text-display-xl text-white mb-6">
+        <h1 className="text-display-xl text-white mb-4 sm:mb-6">
           Twój dzień,
           <br />
           <em>wyjątkowy samochód</em>
         </h1>
 
         <p
-          className="text-body-lg text-white mb-12 max-w-md mx-auto"
+          className="text-body-lg text-white mb-8 sm:mb-12 max-w-md mx-auto"
           style={{ opacity: 0.75 }}
         >
           Elegancja i klasa na najważniejszy dzień Waszego życia.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-          <Link href="/cennik" className="btn-primary focus-light">
+        <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-stretch sm:items-center w-full max-w-xs sm:max-w-none mx-auto">
+          <Link href="/cennik" className="btn-primary focus-light justify-center">
             Zobacz cennik
           </Link>
-          <Link href="/galeria" className="btn-secondary focus-light">
+          <Link href="/galeria" className="btn-secondary focus-light justify-center">
             Galeria aut
           </Link>
         </div>
@@ -82,7 +83,7 @@ export default function Hero({ imageSrc, imageAlt = "Elegancki samochód ślubny
 
       {/* Scroll indicator */}
       <div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-40 hero-scroll-indicator"
         aria-hidden="true"
       >
         <span className="text-label text-white" style={{ fontSize: "0.65rem" }}>

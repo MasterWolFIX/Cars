@@ -58,7 +58,12 @@ export default async function HomePage() {
       {/* ── OPIS FIRMY ── */}
       <section className="section-padding" aria-labelledby="about-heading">
         <div className="container-wedding">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-12 lg:gap-24 items-start">
+          {/*
+            Mobile: single column — text then stats below
+            lg+:    two columns — text left, stats right
+          */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 lg:gap-24 items-start">
+
             {/* Left: Text */}
             <AnimatedSection>
               <div className="flex items-center gap-3 mb-6">
@@ -85,23 +90,29 @@ export default async function HomePage() {
               </Link>
             </AnimatedSection>
 
-            {/* Right: Stats */}
+            {/* Right: Stats
+                Mobile: 3 items in a row, each ~⅓ width — use grid instead of flex
+                so widths are equal and nothing wraps awkwardly.
+                lg: column layout (flex-col)
+            */}
             <AnimatedSection delay={150}>
-              <div className="flex flex-row lg:flex-col gap-6 sm:gap-10 lg:gap-8 mt-2">
+              {/* Grid on mobile (equal thirds), flex-col on lg */}
+              <div className="grid grid-cols-3 lg:grid lg:grid-cols-1 gap-4 sm:gap-6 lg:gap-8 mt-4 lg:mt-2">
                 {stats.map((stat) => (
-                  <div key={stat.num} className="border-l-2 border-wedding-black pl-5 py-1">
+                  <div key={stat.num} className="border-l-2 border-wedding-black pl-3 sm:pl-5 py-1">
                     <p
                       className="text-wedding-black"
                       style={{
                         fontFamily: "var(--font-display)",
                         fontWeight: 300,
-                        fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
+                        /* Scales from ~1.25rem on 360px to 2.5rem on desktop */
+                        fontSize: "clamp(1.25rem, 4vw, 2.5rem)",
                         lineHeight: 1,
                       }}
                     >
                       {stat.num}
                     </p>
-                    <p className="text-body-sm text-wedding-dark mt-1">{stat.label}</p>
+                    <p className="text-body-sm text-wedding-dark mt-1 leading-tight">{stat.label}</p>
                   </div>
                 ))}
               </div>
@@ -123,7 +134,7 @@ export default async function HomePage() {
                 Dlaczego my
               </p>
             </div>
-            <h2 className="text-display-lg text-wedding-black mb-12">
+            <h2 className="text-display-lg text-wedding-black mb-10 md:mb-12">
               Nasza przewaga
             </h2>
           </AnimatedSection>
@@ -131,17 +142,22 @@ export default async function HomePage() {
           <div className="divide-y divide-wedding-light border-t border-wedding-light">
             {atuty.map((atut, i) => (
               <AnimatedSection key={atut.num} delay={i * 80}>
-                <div className="grid grid-cols-[80px_1fr] md:grid-cols-[130px_1fr] gap-6 md:gap-12 py-10 md:py-12 items-start">
-                  {/* Large decorative number */}
-                  <div className="flex justify-end pt-1">
+                <div className="flex gap-4 sm:gap-8 md:gap-12 py-7 sm:py-10 md:py-12 items-start">
+
+                  {/* Decorative number — fixed width box, hides overflow safely */}
+                  <div
+                    className="flex-shrink-0 flex justify-end items-start"
+                    style={{ width: "clamp(48px, 8vw, 120px)" }}
+                    aria-hidden="true"
+                  >
                     <span
-                      aria-hidden="true"
                       style={{
                         fontFamily: "var(--font-display)",
                         fontWeight: 300,
-                        fontSize: "clamp(3.5rem, 8vw, 6rem)",
+                        /* Tightly tied to the container width */
+                        fontSize: "clamp(2rem, 7vw, 5.5rem)",
                         lineHeight: 0.9,
-                        color: "rgba(10, 10, 8, 0.1)",
+                        color: "rgba(10, 10, 8, 0.09)",
                         display: "block",
                         userSelect: "none",
                       }}
@@ -149,10 +165,11 @@ export default async function HomePage() {
                       {atut.num}
                     </span>
                   </div>
+
                   {/* Content */}
-                  <div className="pt-2 md:pt-3">
+                  <div className="flex-1 min-w-0 pt-0.5 sm:pt-1 md:pt-3">
                     <h3
-                      className="text-display-sm text-wedding-black mb-3"
+                      className="text-display-sm text-wedding-black mb-2 sm:mb-3"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
                       {atut.title}
@@ -175,7 +192,11 @@ export default async function HomePage() {
       >
         <div className="container-wedding">
           <AnimatedSection>
-            <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 mb-10">
+            {/*
+              Mobile: tytuł + przycisk jeden pod drugim (flex-col)
+              sm+:    obok siebie (flex-row), przycisk wyrównany do dołu nagłówka
+            */}
+            <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 sm:gap-6 mb-8 sm:mb-10">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="block w-8 h-px bg-wedding-black" aria-hidden="true" />
@@ -188,7 +209,10 @@ export default async function HomePage() {
                   Galeria
                 </h2>
               </div>
-              <Link href="/galeria" className="btn-outline-dark flex-shrink-0">
+              <Link
+                href="/galeria"
+                className="btn-outline-dark flex-shrink-0 self-start sm:self-auto"
+              >
                 Zobacz wszystkie
               </Link>
             </div>
@@ -213,11 +237,11 @@ export default async function HomePage() {
       >
         <div className="container-wedding max-w-3xl mx-auto relative z-10">
           <AnimatedSection>
-            {/* Eyebrow with flanking lines */}
-            <div className="flex items-center justify-center gap-4 mb-10">
-              <span className="block w-10 h-px bg-white opacity-20" aria-hidden="true" />
+            {/* Eyebrow — linie po bokach ukryte na mobile żeby nie cisnąć */}
+            <div className="flex items-center justify-center gap-3 sm:gap-4 mb-8 sm:mb-10">
+              <span className="hidden sm:block w-10 h-px bg-white opacity-20" aria-hidden="true" />
               <p className="text-label text-wedding-mid">Zarezerwuj termin</p>
-              <span className="block w-10 h-px bg-white opacity-20" aria-hidden="true" />
+              <span className="hidden sm:block w-10 h-px bg-white opacity-20" aria-hidden="true" />
             </div>
 
             <h2 id="cta-heading" className="text-display-xl text-white mb-6">
@@ -225,28 +249,35 @@ export default async function HomePage() {
               <em>wielki dzień?</em>
             </h2>
 
-            <p className="text-body-lg text-wedding-mid mb-12 max-w-lg mx-auto">
+            <p className="text-body-lg text-wedding-mid mb-10 sm:mb-12 max-w-lg mx-auto">
               Skontaktuj się z nami, aby sprawdzić dostępność i omówić szczegóły.
               Odpowiadamy na każde zapytanie.
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-              <Link href="/kontakt" className="btn-primary">
+            {/* CTA buttons — pełna szerokość na mobile, auto na sm+ */}
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-10 sm:mb-12">
+              <Link
+                href="/kontakt"
+                className="btn-primary justify-center w-full sm:w-auto"
+              >
                 Skontaktuj się
               </Link>
-              <Link href="/cennik" className="btn-secondary">
+              <Link
+                href="/cennik"
+                className="btn-secondary justify-center w-full sm:w-auto"
+              >
                 Zobacz cennik
               </Link>
             </div>
 
-            {/* Phone number as extra CTA */}
+            {/* Phone CTA */}
             <a
               href="tel:+48600000000"
-              className="inline-block text-white hover:text-wedding-light transition-colors duration-200"
+              className="inline-block text-white hover:text-wedding-light transition-colors duration-200 focus-light"
               style={{
                 fontFamily: "var(--font-display)",
                 fontWeight: 300,
-                fontSize: "clamp(1.375rem, 3vw, 1.875rem)",
+                fontSize: "clamp(1.25rem, 3vw, 1.875rem)",
                 opacity: 0.5,
               }}
               aria-label="Zadzwoń: +48 600 000 000"

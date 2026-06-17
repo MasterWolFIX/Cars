@@ -29,8 +29,10 @@ export default async function GaleriaPage() {
     <>
       {/* PAGE HEADER */}
       <div
-        className="bg-wedding-near-black pt-32 pb-20 md:pt-40 md:pb-24 relative overflow-hidden"
+        className="bg-wedding-near-black relative overflow-hidden"
         style={{
+          paddingTop: "clamp(5rem, 12vw, 10rem)",
+          paddingBottom: "clamp(3rem, 6vw, 6rem)",
           backgroundImage:
             "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='0.06'/%3E%3C/svg%3E\")",
           backgroundRepeat: "repeat",
@@ -70,7 +72,7 @@ export default async function GaleriaPage() {
       <section className="section-padding bg-wedding-off-white" aria-labelledby="gallery-cta-heading">
         <div className="container-wedding">
           <AnimatedSection>
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 sm:gap-8">
               <div>
                 <div className="flex items-center gap-3 mb-4">
                   <span className="block w-6 h-px bg-wedding-black" aria-hidden="true" />
@@ -85,9 +87,9 @@ export default async function GaleriaPage() {
                   Sprawdź nasz cennik
                 </h2>
               </div>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/cennik" className="btn-primary">Zobacz pakiety</Link>
-                <Link href="/kontakt" className="btn-outline-dark">Skontaktuj się</Link>
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
+                <Link href="/cennik" className="btn-primary w-full sm:w-auto justify-center">Zobacz pakiety</Link>
+                <Link href="/kontakt" className="btn-outline-dark w-full sm:w-auto justify-center">Skontaktuj się</Link>
               </div>
             </div>
           </AnimatedSection>

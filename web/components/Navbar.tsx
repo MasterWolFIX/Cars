@@ -112,17 +112,17 @@ export default function Navbar({ nazwaFirmy = "AutoŚlub" }: NavbarProps) {
       <div
         id="mobile-menu"
         className={`md:hidden bg-white border-t border-wedding-light transition-all duration-300 overflow-hidden ${
-          isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
+          isOpen ? "max-h-[400px] opacity-100" : "max-h-0 opacity-0"
         }`}
         aria-hidden={!isOpen}
       >
-        <ul className="container-wedding py-4 flex flex-col gap-1" role="list">
+        <ul className="container-wedding py-2 flex flex-col" role="list">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
                 aria-current={pathname === link.href ? "page" : undefined}
-                className="block py-3 text-body-md text-wedding-black font-medium border-b border-wedding-light last:border-0 hover:pl-2 transition-all duration-200"
+                className="flex items-center min-h-[52px] px-0 py-3 text-body-md text-wedding-black font-medium border-b border-wedding-light last:border-0 hover:pl-2 transition-all duration-200 focus-visible:outline-2 focus-visible:outline-wedding-black focus-visible:outline-offset-2"
               >
                 {link.label}
               </Link>

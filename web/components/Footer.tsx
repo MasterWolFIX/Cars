@@ -127,14 +127,16 @@ export default function Footer({ initialData }: FooterProps) {
             <p className="text-label text-wedding-mid mb-5">Kontakt</p>
             <div className="flex flex-col gap-3">
               <HoverLink href={telefonHref}>{telefon}</HoverLink>
-              <HoverLink href={emailHref}>{email}</HoverLink>
+              <HoverLink href={emailHref}>
+                <span style={{ overflowWrap: "anywhere", wordBreak: "break-all" }}>{email}</span>
+              </HoverLink>
               <p className="text-body-sm text-wedding-dark mt-1">{godziny}</p>
             </div>
           </div>
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
           <p className="text-body-sm text-wedding-dark">
             &copy; {year} {nazwaFirmy}. Wszelkie prawa zastrzeżone.
           </p>

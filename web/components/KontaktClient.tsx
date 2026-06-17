@@ -95,7 +95,8 @@ export default function KontaktClient({ initialData }: Props) {
       content: (
         <a
           href={`mailto:${email}`}
-          className="text-wedding-black hover:text-wedding-charcoal transition-colors font-medium text-body-lg break-all"
+          className="text-wedding-black hover:text-wedding-charcoal transition-colors font-medium text-body-lg overflow-wrap-anywhere"
+          style={{ overflowWrap: "anywhere", wordBreak: "break-all" }}
           aria-label={`Napisz na: ${email}`}
         >
           {email}
@@ -115,7 +116,7 @@ export default function KontaktClient({ initialData }: Props) {
   ];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20">
       {/* Contact details */}
       <div>
         <div className="flex items-center gap-3 mb-8">
@@ -180,12 +181,12 @@ export default function KontaktClient({ initialData }: Props) {
         </div>
 
         {mapEmbedUrl ? (
-          <div className="w-full aspect-[4/3] lg:aspect-auto lg:h-[420px] overflow-hidden border border-wedding-light">
+          <div className="w-full overflow-hidden border border-wedding-light" style={{ aspectRatio: "4/3" }}>
             <iframe
               src={mapEmbedUrl}
               width="100%"
               height="100%"
-              style={{ border: 0, minHeight: "280px" }}
+              style={{ border: 0, display: "block", minHeight: "260px" }}
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -193,7 +194,10 @@ export default function KontaktClient({ initialData }: Props) {
             />
           </div>
         ) : (
-          <div className="w-full aspect-[4/3] lg:aspect-auto lg:h-[420px] bg-wedding-off-white border border-wedding-light flex flex-col items-center justify-center gap-5 text-wedding-mid">
+          <div
+            className="w-full bg-wedding-off-white border border-wedding-light flex flex-col items-center justify-center gap-5 text-wedding-mid"
+            style={{ aspectRatio: "4/3", minHeight: "220px" }}
+          >
             <div className="text-wedding-light">
               <MapPlaceholderIcon />
             </div>

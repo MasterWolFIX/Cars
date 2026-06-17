@@ -53,28 +53,47 @@ export default function GalleryGrid({ photos, preview = false }: GalleryGridProp
     );
   }
 
-  // Determine grid columns based on count
+  // Grid columns: 1 (mobile) → 2 (sm/tablet) → 3 (md/laptop) → 4 for larger sets on xl
   const gridCols =
     displayedPhotos.length === 1
       ? "grid-cols-1 max-w-2xl mx-auto"
       : displayedPhotos.length === 2
       ? "grid-cols-1 sm:grid-cols-2"
-      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+      : displayedPhotos.length <= 4
+      ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
+      : "grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4";
 
   return (
     <>
       <div
-        className={`grid ${gridCols} gap-0.5`}
+        className={`grid ${gridCols} gap-2 sm:gap-3 md:gap-4`}
         role="list"
         aria-label="Galeria samochodów"
       >
         {displayedPhotos.map((photo, index) => {
+          // Responsive thumbnail sizes:
+          // - mobile (1 col, max ~414px wide, minus ~24px padding) → 390px wide
+          // - tablet (2 cols, ~768px, minus gaps ~16px) → 376px
+          // - desktop (3 cols, ~1200px, minus gaps) → 380px
+          // Sanity CDN will handle the correct size per srcset
           const thumbSrc = photo.obraz
             ? urlFor(photo.obraz)
-                .width(600)
-                .height(480)
+                .width(800)
+                .height(640)
                 .fit("crop")
                 .auto("format")
+                .quality(85)
+                .url()
+            : "";
+
+          // Smaller version for mobile
+          const thumbSrcMobile = photo.obraz
+            ? urlFor(photo.obraz)
+                .width(400)
+                .height(320)
+                .fit("crop")
+                .auto("format")
+                .quality(82)
                 .url()
             : "";
 
@@ -84,14 +103,17 @@ export default function GalleryGrid({ photos, preview = false }: GalleryGridProp
                 type="button"
                 onClick={() => setLightboxIndex(index)}
                 className="w-full h-full focus-visible:outline-2 focus-visible:outline-wedding-black focus-visible:outline-offset-[-2px]"
-                aria-label={`Otwórz zdjęcie: ${photo.altText}`}
+                aria-label={`Otwórz zdjęcie: ${photo.altText || photo.podpis || "zdjęcie auta"}`}
               >
                 {thumbSrc ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={thumbSrc}
-                    alt={photo.altText}
+                    srcSet={thumbSrcMobile ? `${thumbSrcMobile} 400w, ${thumbSrc} 800w` : undefined}
+                    sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) calc(50vw - 2rem), calc(33vw - 2rem)"
+                    alt={photo.altText || photo.podpis || "Samochód ślubny"}
                     loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover"
                   />
                 ) : (
@@ -124,7 +146,7 @@ export default function GalleryGrid({ photos, preview = false }: GalleryGridProp
         })}
       </div>
 
-      {/* Lightbox */}
+      {/* Lightbox — single instance guaranteed by conditional render */}
       {lightboxIndex !== null && (
         <GalleryLightbox
           photos={displayedPhotos}

@@ -19,7 +19,15 @@ export default function PricingCard({ pakiet, featured = false }: PricingCardPro
     >
       {/* Featured badge */}
       {featured && (
-        <div className="bg-wedding-black text-white text-center py-2.5 px-4 -mx-[2px] -mt-[2px] mb-6">
+        <div
+          className="bg-wedding-black text-white text-center py-2.5 px-4 mb-6"
+          style={{
+            /* Negative margins match the card padding so badge is flush with card edge */
+            marginTop: "calc(clamp(1.25rem, 4vw, 2rem) * -1)",
+            marginLeft: "calc(clamp(1.25rem, 4vw, 2rem) * -1)",
+            marginRight: "calc(clamp(1.25rem, 4vw, 2rem) * -1)",
+          }}
+        >
           <span className="text-label" style={{ letterSpacing: "0.14em" }}>
             Najpopularniejszy
           </span>
@@ -37,7 +45,7 @@ export default function PricingCard({ pakiet, featured = false }: PricingCardPro
         </h3>
 
         {/* Price */}
-        <div className="flex items-baseline gap-2 mb-1">
+        <div className="flex items-baseline gap-2 mb-1 flex-wrap">
           <span
             className="pricing-price text-wedding-black"
             aria-label={`Cena: ${pakiet.cena} złotych`}
