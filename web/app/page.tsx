@@ -62,7 +62,7 @@ export default async function HomePage() {
             Mobile: single column — text then stats below
             lg+:    two columns — text left, stats right
           */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 lg:gap-24 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-10 lg:gap-12 xl:gap-24 items-start">
 
             {/* Left: Text */}
             <AnimatedSection>
@@ -91,13 +91,12 @@ export default async function HomePage() {
             </AnimatedSection>
 
             {/* Right: Stats
-                Mobile: 3 items in a row, each ~⅓ width — use grid instead of flex
-                so widths are equal and nothing wraps awkwardly.
-                lg: column layout (flex-col)
+                Mobile: 1 column vertical list to avoid cramped text wrapping
+                sm (tablets): 3 items in a row
+                lg (desktop): stacked vertically on the right side
             */}
             <AnimatedSection delay={150}>
-              {/* Grid on mobile (equal thirds), flex-col on lg */}
-              <div className="grid grid-cols-3 lg:grid lg:grid-cols-1 gap-4 sm:gap-6 lg:gap-8 mt-4 lg:mt-2">
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-4 sm:gap-6 lg:gap-8 mt-4 lg:mt-2">
                 {stats.map((stat) => (
                   <div key={stat.num} className="border-l-2 border-wedding-black pl-3 sm:pl-5 py-1">
                     <p
@@ -105,8 +104,8 @@ export default async function HomePage() {
                       style={{
                         fontFamily: "var(--font-display)",
                         fontWeight: 300,
-                        /* Scales from ~1.25rem on 360px to 2.5rem on desktop */
-                        fontSize: "clamp(1.25rem, 4vw, 2.5rem)",
+                        /* Scales from ~1.125rem on 360px to 2.5rem on desktop */
+                        fontSize: "clamp(1.125rem, 3.5vw, 2.5rem)",
                         lineHeight: 1,
                       }}
                     >

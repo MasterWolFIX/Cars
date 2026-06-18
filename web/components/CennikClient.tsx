@@ -42,8 +42,8 @@ export default function CennikClient({ initialPakiety }: Props) {
     pakiety.length === 1
       ? "grid grid-cols-1 justify-items-center"
       : pakiety.length === 2
-      ? "grid grid-cols-1 md:grid-cols-2 max-w-2xl mx-auto gap-6 md:gap-8"
-      : "grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8";
+      ? "grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto"
+      : "grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8";
 
   return (
     <div className={gridClass}>

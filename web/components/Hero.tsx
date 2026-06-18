@@ -49,7 +49,7 @@ export default function Hero({ imageSrc, imageAlt = "Elegancki samochód ślubny
       {/* Content */}
       <div className="hero-content animate-fade-in">
         {/* Eyebrow label */}
-        <div className="flex items-center justify-center gap-3 mb-4 sm:mb-6">
+        <div className="hero-eyebrow flex items-center justify-center gap-3 mb-4 sm:mb-6">
           {/* Hide decorative lines on very small screens to prevent overflow */}
           <span className="hidden sm:block w-10 h-px bg-white opacity-40" />
           <p className="text-label text-white opacity-60 text-center">
@@ -65,7 +65,7 @@ export default function Hero({ imageSrc, imageAlt = "Elegancki samochód ślubny
         </h1>
 
         <p
-          className="text-body-lg text-white mb-8 sm:mb-12 max-w-md mx-auto"
+          className="hero-subtitle text-body-lg text-white mb-8 sm:mb-12 max-w-lg mx-auto"
           style={{ opacity: 0.75 }}
         >
           Elegancja i klasa na najważniejszy dzień Waszego życia.
