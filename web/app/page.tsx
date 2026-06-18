@@ -22,7 +22,7 @@ const atuty = [
   {
     num: "01",
     title: "Doświadczenie",
-    desc: "Ponad 10 lat obsługi uroczystości ślubnych. Wiemy, jak ważny jest każdy szczegół.",
+    desc: "Ponad 2 lat obsługi uroczystości ślubnych. Wiemy, jak ważny jest każdy szczegół.",
   },
   {
     num: "02",
@@ -32,13 +32,13 @@ const atuty = [
   {
     num: "03",
     title: "Bielsko-Biała i okolice",
-    desc: "Obsługujemy region Podbeskidzia w promieniu 80 km od Bielsko-Białej.",
+    desc: "Obsługujemy region Podbeskidzia w promieniu 30 km od Bielsko-Białej.",
   },
 ];
 
 const stats = [
-  { num: "100+", label: "obsłużonych ślubów" },
-  { num: "10", label: "lat doświadczenia" },
+  { num: "40+", label: "obsłużonych ślubów" },
+  { num: "2", label: "lat doświadczenia" },
   { num: "5★", label: "ocena klientów" },
 ];
 
