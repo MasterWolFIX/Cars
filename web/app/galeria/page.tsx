@@ -2,28 +2,43 @@ import type { Metadata } from "next";
 import AnimatedSection from "@/components/AnimatedSection";
 import GaleriaClient from "@/components/GaleriaClient";
 import { sanityFetch } from "@/lib/sanity";
-import { galeriaQuery } from "@/lib/queries";
-import type { ZdjecieGalerii } from "@/lib/types";
+import { galeriaQuery, ustawieniaQuery } from "@/lib/queries";
+import type { ZdjecieGalerii, UstawieniaFirmy } from "@/lib/types";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Galeria samochodów ślubnych — Bielsko-Biała",
-  description:
-    "Zobacz naszą flotę eleganckich samochodów do wyjęcia na ślub. Klasyki, limuzyny i auta premium dostępne w Bielsko-Białej i okolicach.",
-  openGraph: {
-    title: "Galeria samochodów ślubnych — AutoŚlub Bielsko-Biała",
+export async function generateMetadata(): Promise<Metadata> {
+  let ustawienia: UstawieniaFirmy | null = null;
+  try {
+    ustawienia = await sanityFetch<UstawieniaFirmy>(ustawieniaQuery);
+  } catch {
+    // fallback
+  }
+  const nazwaFirmy = ustawienia?.nazwaFirmy || "AutoŚlub";
+  return {
+    title: "Galeria samochodów ślubnych — Bielsko-Biała",
     description:
-      "Zobacz naszą flotę eleganckich samochodów do wyjęcia na ślub.",
-  },
-};
+      "Zobacz naszą flotę eleganckich samochodów do wyjęcia na ślub. Klasyki, limuzyny i auta premium dostępne w Bielsko-Białej i okolicach.",
+    openGraph: {
+      title: `Galeria samochodów ślubnych — ${nazwaFirmy} Bielsko-Biała`,
+      description:
+        "Zobacz naszą flotę eleganckich samochodów do wyjęcia na ślub.",
+    },
+  };
+}
 
 export default async function GaleriaPage() {
   let initialPhotos: ZdjecieGalerii[] = [];
+  let ustawienia: UstawieniaFirmy | null = null;
   try {
-    initialPhotos = await sanityFetch<ZdjecieGalerii[]>(galeriaQuery);
+    [initialPhotos, ustawienia] = await Promise.all([
+      sanityFetch<ZdjecieGalerii[]>(galeriaQuery),
+      sanityFetch<UstawieniaFirmy>(ustawieniaQuery),
+    ]);
   } catch {
-    // Client will fetch on mount
+    try { initialPhotos = await sanityFetch<ZdjecieGalerii[]>(galeriaQuery); } catch { }
   }
+
+  const nazwaFirmy = ustawienia?.nazwaFirmy || "AutoŚlub";
 
   return (
     <>
@@ -63,7 +78,7 @@ export default async function GaleriaPage() {
         <div className="container-wedding">
           <h2 id="gallery-heading" className="sr-only">Galeria samochodów</h2>
           <AnimatedSection>
-            <GaleriaClient initialPhotos={initialPhotos} />
+            <GaleriaClient initialPhotos={initialPhotos} nazwaFirmy={nazwaFirmy} />
           </AnimatedSection>
         </div>
       </section>

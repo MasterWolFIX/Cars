@@ -4,19 +4,28 @@ import Hero from "@/components/Hero";
 import AnimatedSection from "@/components/AnimatedSection";
 import HomeGalleryClient from "@/components/HomeGalleryClient";
 import { sanityFetch } from "@/lib/sanity";
-import { galeriaPreviewQuery } from "@/lib/queries";
-import type { ZdjecieGalerii } from "@/lib/types";
+import { galeriaPreviewQuery, ustawieniaQuery } from "@/lib/queries";
+import type { ZdjecieGalerii, UstawieniaFirmy } from "@/lib/types";
 
-export const metadata: Metadata = {
-  title: "AutoŚlub — Wynajem aut na śluby | Bielsko-Biała",
-  description:
-    "Elegancki wynajem samochodów na śluby i uroczystości w Bielsko-Białej i okolicach. Luksusowe auta z kierowcą, profesjonalna obsługa, niezapomniane wspomnienia.",
-  openGraph: {
-    title: "AutoŚlub — Wynajem aut na śluby | Bielsko-Biała",
+export async function generateMetadata(): Promise<Metadata> {
+  let ustawienia: UstawieniaFirmy | null = null;
+  try {
+    ustawienia = await sanityFetch<UstawieniaFirmy>(ustawieniaQuery);
+  } catch {
+    // fallback
+  }
+  const nazwaFirmy = ustawienia?.nazwaFirmy || "AutoŚlub";
+  return {
+    title: `${nazwaFirmy} — Wynajem aut na śluby | Bielsko-Biała`,
     description:
-      "Elegancki wynajem samochodów na śluby i uroczystości w Bielsko-Białej i okolicach.",
-  },
-};
+      "Elegancki wynajem samochodów na śluby i uroczystości w Bielsko-Białej i okolicach. Luksusowe auta z kierowcą, profesjonalna obsługa, niezapomniane wspomnienia.",
+    openGraph: {
+      title: `${nazwaFirmy} — Wynajem aut na śluby | Bielsko-Biała`,
+      description:
+        "Elegancki wynajem samochodów na śluby i uroczystości w Bielsko-Białej i okolicach.",
+    },
+  };
+}
 
 const atuty = [
   {
@@ -44,16 +53,23 @@ const stats = [
 
 export default async function HomePage() {
   let initialPhotos: ZdjecieGalerii[] = [];
+  let ustawienia: UstawieniaFirmy | null = null;
   try {
-    initialPhotos = await sanityFetch<ZdjecieGalerii[]>(galeriaPreviewQuery);
+    [initialPhotos, ustawienia] = await Promise.all([
+      sanityFetch<ZdjecieGalerii[]>(galeriaPreviewQuery),
+      sanityFetch<UstawieniaFirmy>(ustawieniaQuery),
+    ]);
   } catch {
-    // Continue with empty array — client will fetch
+    // Continue with empty/null — client will fetch
+    try { initialPhotos = await sanityFetch<ZdjecieGalerii[]>(galeriaPreviewQuery); } catch { }
   }
+
+  const nazwaFirmy = ustawienia?.nazwaFirmy || "AutoŚlub";
 
   return (
     <>
       {/* ── HERO ── */}
-      <Hero />
+      <Hero nazwaFirmy={nazwaFirmy} />
 
       {/* ── OPIS FIRMY ── */}
       <section className="section-padding" aria-labelledby="about-heading">
@@ -80,7 +96,7 @@ export default async function HomePage() {
               </h2>
               <span className="divider" />
               <p className="text-body-lg text-wedding-dark mt-6 leading-relaxed max-w-lg">
-                AutoŚlub to firma z pasji do motoryzacji i pięknych ceremonii.
+                {nazwaFirmy} to firma z pasji do motoryzacji i pięknych ceremonii.
                 Oferujemy wynajem eleganckich samochodów z doświadczonym kierowcą,
                 profesjonalną dekoracją i pełnym wsparciem logistycznym
                 w najważniejszym dniu Waszego życia.
@@ -218,7 +234,7 @@ export default async function HomePage() {
           </AnimatedSection>
 
           <AnimatedSection delay={100}>
-            <HomeGalleryClient initialPhotos={initialPhotos} />
+            <HomeGalleryClient initialPhotos={initialPhotos} nazwaFirmy={nazwaFirmy} />
           </AnimatedSection>
         </div>
       </section>

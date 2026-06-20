@@ -8,9 +8,10 @@ import GalleryLightbox from "./GalleryLightbox";
 interface GalleryGridProps {
   photos: ZdjecieGalerii[];
   preview?: boolean;
+  nazwaFirmy?: string;
 }
 
-export default function GalleryGrid({ photos, preview = false }: GalleryGridProps) {
+export default function GalleryGrid({ photos, preview = false, nazwaFirmy }: GalleryGridProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const displayedPhotos = preview ? photos.slice(0, 6) : photos;
@@ -152,6 +153,7 @@ export default function GalleryGrid({ photos, preview = false }: GalleryGridProp
           photos={displayedPhotos}
           initialIndex={lightboxIndex}
           onClose={() => setLightboxIndex(null)}
+          nazwaFirmy={nazwaFirmy}
         />
       )}
     </>

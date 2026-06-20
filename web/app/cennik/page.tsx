@@ -2,20 +2,29 @@ import type { Metadata } from "next";
 import AnimatedSection from "@/components/AnimatedSection";
 import CennikClient from "@/components/CennikClient";
 import { sanityFetch } from "@/lib/sanity";
-import { pakietyQuery } from "@/lib/queries";
-import type { PakietCennikowy } from "@/lib/types";
+import { pakietyQuery, ustawieniaQuery } from "@/lib/queries";
+import type { PakietCennikowy, UstawieniaFirmy } from "@/lib/types";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Cennik wynajmu aut na śluby — Bielsko-Biała",
-  description:
-    "Sprawdź pakiety wynajmu samochodów ślubnych w Bielsko-Białej i okolicach. Przejrzyste ceny, różne pakiety godzinowe, kierowca w cenie.",
-  openGraph: {
-    title: "Cennik wynajmu aut na śluby — AutoŚlub Bielsko-Biała",
+export async function generateMetadata(): Promise<Metadata> {
+  let ustawienia: UstawieniaFirmy | null = null;
+  try {
+    ustawienia = await sanityFetch<UstawieniaFirmy>(ustawieniaQuery);
+  } catch {
+    // fallback
+  }
+  const nazwaFirmy = ustawienia?.nazwaFirmy || "AutoŚlub";
+  return {
+    title: "Cennik wynajmu aut na śluby — Bielsko-Biała",
     description:
-      "Sprawdź pakiety wynajmu samochodów ślubnych w Warszawie i okolicach.",
-  },
-};
+      "Sprawdź pakiety wynajmu samochodów ślubnych w Bielsko-Białej i okolicach. Przejrzyste ceny, różne pakiety godzinowe, kierowca w cenie.",
+    openGraph: {
+      title: `Cennik wynajmu aut na śluby — ${nazwaFirmy} Bielsko-Biała`,
+      description:
+        "Sprawdź pakiety wynajmu samochodów ślubnych w Bielsko-Białej i okolicach.",
+    },
+  };
+}
 
 export default async function CennikPage() {
   let initialPakiety: PakietCennikowy[] = [];

@@ -5,16 +5,25 @@ import { sanityFetch } from "@/lib/sanity";
 import { ustawieniaQuery } from "@/lib/queries";
 import type { UstawieniaFirmy } from "@/lib/types";
 
-export const metadata: Metadata = {
-  title: "Kontakt — Wynajem aut ślubnych Bielsko-Biała",
-  description:
-    "Skontaktuj się z AutoŚlub — wynajem samochodów ślubnych w Bielsko-Białej. Telefon, e-mail, godziny kontaktu.",
-  openGraph: {
-    title: "Kontakt — AutoŚlub Bielsko-Biała",
+export async function generateMetadata(): Promise<Metadata> {
+  let ustawienia: UstawieniaFirmy | null = null;
+  try {
+    ustawienia = await sanityFetch<UstawieniaFirmy>(ustawieniaQuery);
+  } catch {
+    // fallback
+  }
+  const nazwaFirmy = ustawienia?.nazwaFirmy || "AutoŚlub";
+  return {
+    title: `Kontakt — Wynajem aut ślubnych Bielsko-Biała`,
     description:
-      "Skontaktuj się z nami, aby zapytać o wynajem samochodu na ślub w Bielsko-Białej.",
-  },
-};
+      `Skontaktuj się z ${nazwaFirmy} — wynajem samochodów ślubnych w Bielsko-Białej. Telefon, e-mail, godziny kontaktu.`,
+    openGraph: {
+      title: `Kontakt — ${nazwaFirmy} Bielsko-Biała`,
+      description:
+        `Skontaktuj się z nami, aby zapytać o wynajem samochodu na ślub w Bielsko-Białej.`,
+    },
+  };
+}
 
 export default async function KontaktPage() {
   let initialData: UstawieniaFirmy | null = null;

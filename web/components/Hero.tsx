@@ -3,9 +3,10 @@ import Link from "next/link";
 interface HeroProps {
   imageSrc?: string;
   imageAlt?: string;
+  nazwaFirmy?: string;
 }
 
-export default function Hero({ imageSrc, imageAlt = "Elegancki samochód ślubny" }: HeroProps) {
+export default function Hero({ imageSrc, imageAlt = "Elegancki samochód ślubny", nazwaFirmy = "AutoŚlub" }: HeroProps) {
   const hasImage = Boolean(imageSrc);
 
   return (

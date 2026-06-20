@@ -8,9 +8,10 @@ import GalleryGrid from "@/components/GalleryGrid";
 
 interface Props {
   initialPhotos: ZdjecieGalerii[];
+  nazwaFirmy?: string;
 }
 
-export default function GaleriaClient({ initialPhotos }: Props) {
+export default function GaleriaClient({ initialPhotos, nazwaFirmy }: Props) {
   const [photos, setPhotos] = useState<ZdjecieGalerii[]>(initialPhotos);
 
   useEffect(() => {
@@ -21,5 +22,5 @@ export default function GaleriaClient({ initialPhotos }: Props) {
       .catch(() => {/* keep build-time data */});
   }, []);
 
-  return <GalleryGrid photos={photos} />;
+  return <GalleryGrid photos={photos} nazwaFirmy={nazwaFirmy} />;
 }

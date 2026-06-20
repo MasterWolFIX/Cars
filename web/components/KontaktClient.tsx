@@ -190,7 +190,7 @@ export default function KontaktClient({ initialData }: Props) {
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title="Lokalizacja firmy AutoŚlub"
+              title="Lokalizacja firmy na mapie"
             />
           </div>
         ) : (

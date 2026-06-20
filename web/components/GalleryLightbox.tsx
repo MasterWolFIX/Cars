@@ -10,6 +10,7 @@ interface GalleryLightboxProps {
   photos: ZdjecieGalerii[];
   initialIndex: number;
   onClose: () => void;
+  nazwaFirmy?: string;
 }
 
 const CloseIcon = () => (
@@ -30,7 +31,7 @@ const ArrowRight = () => (
   </svg>
 );
 
-export default function GalleryLightbox({ photos, initialIndex, onClose }: GalleryLightboxProps) {
+export default function GalleryLightbox({ photos, initialIndex, onClose, nazwaFirmy = "AutoŚlub" }: GalleryLightboxProps) {
   const [current, setCurrent] = useState(initialIndex);
   const [mounted, setMounted] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
@@ -111,7 +112,7 @@ export default function GalleryLightbox({ photos, initialIndex, onClose }: Galle
             letterSpacing: "0.01em",
             flexShrink: 0,
           }}>
-            AutoŚlub
+            {nazwaFirmy}
           </span>
           {photos.length > 1 && (
             <span style={{
